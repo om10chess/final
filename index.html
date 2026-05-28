@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CUET 2026 | Psychology · Sociology · GAT Mock Test</title>
+<style>
+/* ===== RESET & VARIABLES ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f2f5;
+  --white:#ffffff;
+  --primary:#0056b3;
+  --primary-dark:#003d80;
+  --primary-light:#e8f0fb;
+  --accent:#e65100;
+  --green:#1a7a3c;
+  --green-light:#e8f5ed;
+  --red:#c0392b;
+  --red-light:#fdecea;
+  --yellow:#e6a817;
+  --yellow-light:#fef9e7;
+  --purple:#6a1b9a;
+  --purple-light:#f3e5f5;
+  --gray1:#1a1a2e;
+  --gray2:#374151;
+  --gray3:#6b7280;
+  --gray4:#9ca3af;
+  --gray5:#e5e7eb;
+  --gray6:#f9fafb;
+  --border:#d1d5db;
+  --shadow:0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.12);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.18);
+  --radius:8px;
+  --radius-lg:14px;
+  --t:0.18s ease;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--gray1);font-size:14px;line-height:1.5;min-height:100vh}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+input{font-family:inherit}
+img{display:block;max-width:100%}
+.hidden{display:none!important}
+
+/* ===== SCREENS ===== */
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+
+/* ===== INSTRUCTIONS SCREEN ===== */
+#instrScreen{background:var(--bg)}
+.instr-header{background:var(--primary-dark);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+.instr-logo{font-size:18px;font-weight:700;letter-spacing:0.02em}
+.instr-logo span{color:#ffd700}
+.instr-tagline{font-size:12px;opacity:0.8;margin-top:2px}
+.instr-body{max-width:960px;margin:0 auto;padding:28px 24px}
+.instr-hero{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px}
+.instr-hero-top{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 100%);color:#fff;padding:28px 32px}
+.instr-hero-top h1{font-size:22px;font-weight:700;margin-bottom:6px}
+.instr-hero-top p{font-size:13px;opacity:0.85}
+.exam-meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.exam-meta-item{background:var(--white);padding:14px 16px;text-align:center}
+.exam-meta-item .val{font-size:20px;font-weight:700;color:var(--primary);display:block}
+.exam-meta-item .lbl{font-size:11px;color:var(--gray3);text-transform:uppercase;letter-spacing:0.05em}
+.section-badges{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.sbadge{display:flex;align-items:center;gap:8px;background:var(--white);border-radius:var(--radius);padding:10px 16px;box-shadow:var(--shadow);font-size:13px;font-weight:500;border-left:4px solid transparent}
+.sbadge.psych{border-color:#6a1b9a;color:#6a1b9a}
+.sbadge.soc{border-color:#1a7a3c;color:#1a7a3c}
+.sbadge.gat{border-color:#e65100;color:#e65100}
+.sbadge .cnt{font-size:10px;font-weight:700;background:currentColor;color:#fff;border-radius:100px;padding:1px 7px;margin-left:4px}
+.instr-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:24px;margin-bottom:20px}
+.instr-card h2{font-size:15px;font-weight:700;color:var(--gray1);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--gray5);display:flex;align-items:center;gap:8px}
+.instr-card h2 .icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.instr-card h2 .icon.blue{background:var(--primary-light);color:var(--primary)}
+.instr-card h2 .icon.orange{background:#fef3e2;color:var(--accent)}
+.marking-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mark-box{border-radius:var(--radius);padding:14px;text-align:center}
+.mark-box.c{background:var(--green-light);border:1px solid #a7d7b3}
+.mark-box.w{background:var(--red-light);border:1px solid #f5a49d}
+.mark-box.u{background:var(--gray6);border:1px solid var(--border)}
+.mark-box .mval{font-size:22px;font-weight:700;display:block;margin-bottom:2px}
+.mark-box.c .mval{color:var(--green)}
+.mark-box.w .mval{color:var(--red)}
+.mark-box.u .mval{color:var(--gray3)}
+.mark-box .mlbl{font-size:11px;color:var(--gray3);text-transform:uppercase;letter-spacing:0.04em}
+.palette-legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pl-item{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--gray2)}
+.pl-dot{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+.pl-dot.answered{background:var(--green)}
+.pl-dot.not-visited{background:var(--gray4)}
+.pl-dot.not-answered{background:var(--red)}
+.pl-dot.marked{background:var(--purple)}
+.pl-dot.marked-answered{background:var(--purple);border:3px solid var(--green)}
+.instr-rules{list-style:none;display:flex;flex-direction:column;gap:8px}
+.instr-rules li{padding-left:20px;position:relative;font-size:13px;color:var(--gray2);line-height:1.5}
+.instr-rules li::before{content:'•';position:absolute;left:4px;color:var(--primary);font-weight:700}
+.candidate-row{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.candidate-input{flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius);font-size:14px;color:var(--gray1);background:var(--white)}
+.candidate-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,86,179,0.1)}
+.agree-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;padding:14px 16px;background:var(--yellow-light);border:1px solid #f5d87a;border-radius:var(--radius)}
+.agree-row input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;cursor:pointer;accent-color:var(--primary)}
+.agree-row label{font-size:13px;color:var(--gray2);cursor:pointer}
+.btn-start-exam{width:100%;padding:14px;background:var(--green);color:#fff;border-radius:var(--radius);font-size:15px;font-weight:700;letter-spacing:0.04em;transition:var(--t);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 12px rgba(26,122,60,0.3)}
+.btn-start-exam:hover{background:#145f2f;transform:translateY(-1px);box-shadow:0 6px 18px rgba(26,122,60,0.35)}
+.btn-start-exam:disabled{background:var(--gray4);box-shadow:none;transform:none;cursor:not-allowed}
+
+/* ===== EXAM LAYOUT ===== */
+#examScreen{background:var(--bg);display:none}
+#examScreen.active{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.exam-top-bar{background:var(--primary-dark);color:#fff;padding:0 16px;height:50px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,0.2)}
+.exam-logo{font-size:15px;font-weight:700}
+.exam-logo span{color:#ffd700}
+.candidate-info{font-size:12px;opacity:0.85;text-align:center}
+.timer-wrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border-radius:var(--radius);padding:6px 14px}
+.timer-label{font-size:11px;opacity:0.75}
+.timer-value{font-family:'Courier New',monospace;font-size:18px;font-weight:700;letter-spacing:0.05em;min-width:80px;text-align:center}
+.timer-value.warn{color:#ffd700}
+.timer-value.danger{color:#ff6b6b;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.5}}
+.exam-section-tabs{background:#1a3a6b;padding:0 16px;display:flex;gap:0;flex-shrink:0;overflow-x:auto}
+.section-tab{padding:8px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.65);border-bottom:3px solid transparent;transition:var(--t);cursor:pointer;white-space:nowrap}
+.section-tab.active{color:#fff;border-bottom-color:#ffd700}
+.section-tab:hover{color:#fff}
+.exam-content{display:flex;flex:1;overflow:hidden;min-height:0}
+.question-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--white)}
+.q-header{background:var(--gray6);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.q-header-left{display:flex;align-items:center;gap:12px}
+.q-section-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;text-transform:uppercase;letter-spacing:0.06em}
+.q-section-badge.psych{background:var(--purple-light);color:var(--purple)}
+.q-section-badge.soc{background:var(--green-light);color:var(--green)}
+.q-section-badge.gat{background:#fef3e2;color:var(--accent)}
+.q-counter{font-size:13px;font-weight:600;color:var(--gray2)}
+.q-marks{font-size:12px;color:var(--gray3);background:var(--gray5);padding:3px 10px;border-radius:100px}
+.q-body{flex:1;overflow-y:auto;padding:20px 24px}
+.q-text{font-size:15px;line-height:1.75;color:var(--gray1);margin-bottom:22px;font-weight:400}
+.q-text strong{font-weight:600}
+.options-wrap{display:flex;flex-direction:column;gap:10px}
+.opt-btn{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--white);text-align:left;font-size:14px;color:var(--gray1);line-height:1.5;transition:var(--t);width:100%;cursor:pointer}
+.opt-btn:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt-btn.selected{border-color:var(--primary);background:var(--primary-light)}
+.opt-btn.selected .opt-circle{background:var(--primary);border-color:var(--primary);color:#fff}
+.opt-circle{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;transition:var(--t);color:var(--gray3)}
+.q-footer{padding:12px 20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0;background:var(--gray6)}
+.qf-btn{padding:9px 18px;border-radius:var(--radius);font-size:13px;font-weight:600;transition:var(--t);display:flex;align-items:center;gap:6px}
+.qf-btn.save-next{background:var(--green);color:#fff}
+.qf-btn.save-next:hover{background:#145f2f}
+.qf-btn.clear{background:var(--gray5);color:var(--gray2)}
+.qf-btn.clear:hover{background:var(--border)}
+.qf-btn.mark-review{background:var(--purple-light);color:var(--purple);border:1px solid var(--purple)}
+.qf-btn.mark-review:hover{background:#e1bee7}
+.qf-btn.prev{background:var(--white);color:var(--gray2);border:1.5px solid var(--border)}
+.qf-btn.prev:hover{background:var(--gray5)}
+.qf-btn.submit-exam{background:var(--accent);color:#fff;margin-left:auto}
+.qf-btn.submit-exam:hover{background:#bf360c}
+
+/* ===== SIDEBAR PALETTE ===== */
+.sidebar{width:240px;flex-shrink:0;background:var(--white);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.sb-candidate{padding:10px 14px;background:var(--primary-dark);color:#fff;text-align:center;font-size:12px;flex-shrink:0}
+.sb-candidate strong{display:block;font-size:14px;margin-bottom:2px}
+.sb-legend{padding:10px 14px;flex-shrink:0;border-bottom:1px solid var(--border)}
+.sb-legend-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray3);margin-bottom:8px}
+.sb-leg-row{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray2);margin-bottom:4px}
+.sb-dot{width:18px;height:18px;border-radius:50%;flex-shrink:0}
+.sb-dot.answered{background:var(--green)}
+.sb-dot.not-visited{background:var(--gray4)}
+.sb-dot.not-answered{background:var(--red)}
+.sb-dot.marked{background:var(--purple)}
+.sb-dot.marked-answered{background:var(--purple);border:2px solid var(--green)}
+.sb-section-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);flex-shrink:0}
+.sb-stab{flex:1;padding:7px 4px;font-size:10px;font-weight:700;text-align:center;cursor:pointer;color:var(--gray3);border-bottom:2px solid transparent;transition:var(--t)}
+.sb-stab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.sb-palette-wrap{flex:1;overflow-y:auto;padding:12px}
+.sb-palette-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--gray3);margin-bottom:8px}
+.palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}
+.pal-btn{aspect-ratio:1;border-radius:50%;font-size:11px;font-weight:700;border:none;cursor:pointer;transition:var(--t);display:flex;align-items:center;justify-content:center;color:#fff}
+.pal-btn.answered{background:var(--green)}
+.pal-btn.not-visited{background:var(--gray4)}
+.pal-btn.not-answered{background:var(--red)}
+.pal-btn.marked{background:var(--purple)}
+.pal-btn.marked-answered{background:var(--purple);border:2px solid var(--green)}
+.pal-btn.current{box-shadow:0 0 0 3px var(--primary),0 0 0 5px rgba(0,86,179,0.2)}
+.sb-stats{padding:10px 14px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;flex-shrink:0}
+.sb-stat{text-align:center;padding:6px 4px;border-radius:6px;background:var(--gray6)}
+.sb-stat .sv{display:block;font-size:14px;font-weight:700}
+.sb-stat .sl{font-size:9px;color:var(--gray3);text-transform:uppercase;letter-spacing:0.04em}
+.sb-stat.ac .sv{color:var(--green)}
+.sb-stat.wr .sv{color:var(--red)}
+.sb-stat.sk .sv{color:var(--gray3)}
+
+/* ===== MODALS ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:999;opacity:0;pointer-events:none;transition:opacity 0.25s ease;padding:16px}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--white);border-radius:var(--radius-lg);padding:28px;max-width:440px;width:100%;box-shadow:var(--shadow-lg);transform:scale(0.95);transition:transform 0.25s ease}
+.modal-overlay.open .modal-box{transform:scale(1)}
+.modal-title{font-size:18px;font-weight:700;color:var(--gray1);margin-bottom:8px}
+.modal-subtitle{font-size:13px;color:var(--gray3);margin-bottom:20px}
+.modal-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.ms-item{padding:12px;border-radius:var(--radius);text-align:center;border:1px solid var(--border)}
+.ms-item .msv{font-size:22px;font-weight:700;display:block;margin-bottom:2px}
+.ms-item .msl{font-size:11px;color:var(--gray3);text-transform:uppercase;letter-spacing:0.04em}
+.ms-item.c{background:var(--green-light);border-color:#a7d7b3}.ms-item.c .msv{color:var(--green)}
+.ms-item.w{background:var(--red-light);border-color:#f5a49d}.ms-item.w .msv{color:var(--red)}
+.ms-item.m{background:var(--purple-light);border-color:#ce93d8}.ms-item.m .msv{color:var(--purple)}
+.ms-item.u{background:var(--gray6)}.ms-item.u .msv{color:var(--gray3)}
+.modal-btns{display:flex;gap:10px}
+.modal-btn{flex:1;padding:11px;border-radius:var(--radius);font-size:13px;font-weight:700;transition:var(--t)}
+.modal-btn.cancel{background:var(--gray5);color:var(--gray2)}
+.modal-btn.cancel:hover{background:var(--border)}
+.modal-btn.confirm{background:var(--accent);color:#fff}
+.modal-btn.confirm:hover{background:#bf360c}
+
+/* ===== RESULT SCREEN ===== */
+#resultScreen{background:var(--bg)}
+.result-topbar{background:var(--primary-dark);color:#fff;padding:16px 24px;text-align:center}
+.result-topbar h1{font-size:20px;font-weight:700;margin-bottom:4px}
+.result-topbar p{font-size:12px;opacity:0.8}
+.result-body{max-width:1020px;margin:0 auto;padding:24px 16px}
+.result-hero{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:28px;margin-bottom:20px;display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center}
+.score-ring-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.score-ring{position:relative;width:180px;height:180px}
+.score-ring svg{transform:rotate(-90deg);width:180px;height:180px}
+.sr-bg{fill:none;stroke:var(--gray5);stroke-width:14}
+.sr-fill{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1.4s ease}
+.sr-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sr-score{font-size:30px;font-weight:700;color:var(--gray1);line-height:1}
+.sr-max{font-size:12px;color:var(--gray3);margin-top:2px}
+.perf-badge{padding:6px 18px;border-radius:100px;font-size:13px;font-weight:700;text-align:center}
+.result-hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rhs-item{padding:14px;border-radius:var(--radius);text-align:center;border:1px solid var(--border)}
+.rhs-item .rv{font-size:22px;font-weight:700;display:block;margin-bottom:2px}
+.rhs-item .rl{font-size:11px;color:var(--gray3);text-transform:uppercase;letter-spacing:0.04em}
+.rhs-item.c{background:var(--green-light)}.rhs-item.c .rv{color:var(--green)}
+.rhs-item.w{background:var(--red-light)}.rhs-item.w .rv{color:var(--red)}
+.rhs-item.u{background:var(--gray6)}.rhs-item.u .rv{color:var(--gray3)}
+.rhs-item.sc{background:var(--primary-light)}.rhs-item.sc .rv{color:var(--primary)}
+.rhs-item.ac{background:#fffde7}.rhs-item.ac .rv{color:var(--yellow)}
+.rhs-item.tm{background:#e0f2f1}.rhs-item.tm .rv{color:#00796b}
+.r-section-title{font-size:16px;font-weight:700;color:var(--gray1);margin-bottom:14px;display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:2px solid var(--gray5)}
+.r-section-title::before{content:'';width:4px;height:18px;border-radius:2px;background:var(--primary)}
+.subj-perf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.subj-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:18px;border-top:4px solid var(--border)}
+.subj-card.psych{border-top-color:var(--purple)}
+.subj-card.soc{border-top-color:var(--green)}
+.subj-card.gat{border-top-color:var(--accent)}
+.subj-card-name{font-size:13px;font-weight:700;color:var(--gray2);margin-bottom:12px}
+.subj-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.subj-bar-wrap{flex:1;height:8px;background:var(--gray5);border-radius:100px;overflow:hidden}
+.subj-bar-fill{height:100%;border-radius:100px;transition:width 1.2s ease 0.4s}
+.subj-bar-fill.psych{background:var(--purple)}
+.subj-bar-fill.soc{background:var(--green)}
+.subj-bar-fill.gat{background:var(--accent)}
+.subj-bar-pct{font-size:12px;font-weight:700;min-width:36px;text-align:right}
+.subj-score-row{display:flex;justify-content:space-between;font-size:12px;color:var(--gray3);margin-top:8px}
+.result-actions{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.ra-btn{padding:11px 24px;border-radius:var(--radius);font-size:13px;font-weight:700;transition:var(--t);display:flex;align-items:center;gap:8px}
+.ra-btn.primary{background:var(--primary);color:#fff}
+.ra-btn.primary:hover{background:var(--primary-dark)}
+.ra-btn.secondary{background:var(--white);color:var(--gray2);border:1.5px solid var(--border)}
+.ra-btn.secondary:hover{background:var(--gray5)}
+.review-section{margin-bottom:40px}
+.review-q-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;border-left:4px solid var(--border)}
+.review-q-card.correct{border-left-color:var(--green)}
+.review-q-card.wrong{border-left-color:var(--red)}
+.review-q-card.skipped{border-left-color:var(--gray4)}
+.review-q-card.marked{border-left-color:var(--purple)}
+.rq-header{padding:10px 16px;display:flex;align-items:center;gap:10px;background:var(--gray6);border-bottom:1px solid var(--border)}
+.rq-num{font-size:11px;font-weight:700;color:var(--gray3);text-transform:uppercase}
+.rq-status{font-size:11px;font-weight:700;padding:2px 10px;border-radius:100px}
+.rq-status.correct{background:var(--green-light);color:var(--green)}
+.rq-status.wrong{background:var(--red-light);color:var(--red)}
+.rq-status.skipped{background:var(--gray5);color:var(--gray4)}
+.rq-body{padding:14px 16px}
+.rq-text{font-size:14px;color:var(--gray1);margin-bottom:12px;line-height:1.65}
+.rq-answers{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.rq-ans{font-size:13px;padding:8px 12px;border-radius:6px;display:flex;align-items:flex-start;gap:8px}
+.rq-ans.user-wrong{background:var(--red-light);color:var(--red)}
+.rq-ans.correct-ans{background:var(--green-light);color:var(--green)}
+.rq-ans.user-skipped{background:var(--gray5);color:var(--gray3)}
+.rq-ans-lbl{font-weight:700;flex-shrink:0;font-size:11px;margin-top:1px}
+.rq-exp{background:#e8f0fb;border-left:3px solid var(--primary);border-radius:0 6px 6px 0;padding:10px 14px;font-size:12px;color:var(--gray2);line-height:1.6}
+.rq-exp strong{color:var(--primary-dark)}
+
+@media(max-width:820px){
+  #examScreen.active{height:auto;overflow:auto}
+  .exam-content{flex-direction:column-reverse}
+  .sidebar{width:100%;max-height:180px;border-left:none;border-top:1px solid var(--border);flex-direction:row;flex-wrap:wrap}
+  .sb-palette-wrap{flex:1;overflow-x:auto;padding:8px}
+  .palette-grid{grid-template-columns:repeat(10,1fr)}
+  .sb-stats{grid-column:1/-1}
+  .sb-legend{display:none}
+  .exam-meta-grid{grid-template-columns:repeat(2,1fr)}
+  .result-hero{grid-template-columns:1fr}
+  .subj-perf-grid{grid-template-columns:1fr}
+  .result-hero-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:500px){
+  .instr-hero-top h1{font-size:18px}
+  .marking-grid{grid-template-columns:1fr}
+  .modal-summary-grid{grid-template-columns:1fr}
+  .result-hero-stats{grid-template-columns:1fr 1fr}
+  .result-actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     INSTRUCTIONS SCREEN
+     ============================================================ -->
+<div id="instrScreen" class="screen active">
+  <div class="instr-header">
+    <div>
+      <div class="instr-logo">CUET <span>UG 2026</span> | Mock Test</div>
+      <div class="instr-tagline">National Testing Agency · Computer Based Test</div>
+    </div>
+    <div style="font-size:12px;opacity:0.75;text-align:right">General Instructions<br/>Read carefully before proceeding</div>
+  </div>
+
+  <div class="instr-body">
+    <div class="instr-hero">
+      <div class="instr-hero-top">
+        <h1>Psychology · Sociology · General Aptitude Test</h1>
+        <p>CUET UG 2026 Combined Mock Test — NTA Official Pattern</p>
+      </div>
+      <div class="exam-meta-grid">
+        <div class="exam-meta-item"><span class="val">50</span><span class="lbl">Total Questions</span></div>
+        <div class="exam-meta-item"><span class="val">60</span><span class="lbl">Minutes</span></div>
+        <div class="exam-meta-item"><span class="val">250</span><span class="lbl">Maximum Marks</span></div>
+        <div class="exam-meta-item"><span class="val">3</span><span class="lbl">Sections</span></div>
+      </div>
+    </div>
+
+    <div class="section-badges">
+      <div class="sbadge psych">🧠 Psychology <span class="cnt">17 Qs</span></div>
+      <div class="sbadge soc">🌐 Sociology <span class="cnt">16 Qs</span></div>
+      <div class="sbadge gat">⚡ General Aptitude <span class="cnt">17 Qs</span></div>
+    </div>
+
+    <div class="instr-card">
+      <h2><span class="icon blue">📋</span> General Instructions</h2>
+      <ul class="instr-rules">
+        <li>This test contains <strong>50 Multiple Choice Questions</strong> across 3 sections. All questions are compulsory.</li>
+        <li>Each question has exactly <strong>four options (A, B, C, D)</strong>. Only one option is correct.</li>
+        <li>The test will <strong>auto-submit</strong> when the 60-minute timer expires.</li>
+        <li>You can navigate between sections and questions freely at any time during the test.</li>
+        <li>Use <strong>Save &amp; Next</strong> to record your answer and move to the next question.</li>
+        <li>Use <strong>Mark for Review</strong> to flag a question for later review.</li>
+        <li>Use <strong>Clear Response</strong> to deselect your chosen option.</li>
+        <li>Your progress is automatically saved in the browser. Accidental refresh will not lose progress.</li>
+        <li>Do not use browser back/forward buttons during the test.</li>
+      </ul>
+    </div>
+
+    <div class="instr-card">
+      <h2><span class="icon orange">📊</span> Marking Scheme</h2>
+      <div class="marking-grid">
+        <div class="mark-box c"><span class="mval">+5</span><span class="mlbl">Correct Answer</span></div>
+        <div class="mark-box w"><span class="mval">−1</span><span class="mlbl">Wrong Answer</span></div>
+        <div class="mark-box u"><span class="mval">0</span><span class="mlbl">Unattempted</span></div>
+      </div>
+    </div>
+
+    <div class="instr-card">
+      <h2><span class="icon blue">🎨</span> Question Palette Legend</h2>
+      <div class="palette-legend-grid">
+        <div class="pl-item"><div class="pl-dot answered">1</div><span>Answered — response saved</span></div>
+        <div class="pl-item"><div class="pl-dot not-visited">2</div><span>Not visited yet</span></div>
+        <div class="pl-item"><div class="pl-dot not-answered">3</div><span>Not answered (visited but skipped)</span></div>
+        <div class="pl-item"><div class="pl-dot marked">4</div><span>Marked for review (no answer)</span></div>
+        <div class="pl-item"><div class="pl-dot marked-answered"></div><span>Marked for review + answered</span></div>
+      </div>
+    </div>
+
+    <input class="candidate-input" id="candidateName" type="text" placeholder="Enter your name (optional)" maxlength="60"/>
+
+    <div class="agree-row">
+      <input type="checkbox" id="agreeCheck" onchange="toggleStartBtn()"/>
+      <label for="agreeCheck">I have read and understood all instructions. I agree to abide by the rules and regulations of this examination. I am ready to begin the test.</label>
+    </div>
+
+    <button class="btn-start-exam" id="startBtn" disabled onclick="startExam()">
+      ▶ &nbsp; Proceed to Examination
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     EXAM SCREEN
+     ============================================================ -->
+<div id="examScreen" class="screen">
+  <div class="exam-top-bar">
+    <div class="exam-logo">CUET <span>UG 2026</span></div>
+    <div class="candidate-info" id="candidateLabel">Mock Test · CUET Pattern</div>
+    <div class="timer-wrap">
+      <div class="timer-label">Time Left</div>
+      <div class="timer-value" id="timerDisplay">60:00</div>
+    </div>
+  </div>
+
+  <div class="exam-section-tabs">
+    <div class="section-tab active" id="stab0" onclick="switchSection(0)">Section 1: Psychology</div>
+    <div class="section-tab" id="stab1" onclick="switchSection(1)">Section 2: Sociology</div>
+    <div class="section-tab" id="stab2" onclick="switchSection(2)">Section 3: GAT</div>
+  </div>
+
+  <div class="exam-content">
+    <div class="question-panel">
+      <div class="q-header">
+        <div class="q-header-left">
+          <span class="q-section-badge psych" id="qSectionBadge">Psychology</span>
+          <span class="q-counter" id="qCounter">Question 1 of 17</span>
+        </div>
+        <span class="q-marks">+5 / −1</span>
+      </div>
+      <div class="q-body" id="qBody">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="q-footer">
+        <button class="qf-btn prev" onclick="prevQ()">← Previous</button>
+        <button class="qf-btn clear" onclick="clearResponse()">Clear Response</button>
+        <button class="qf-btn mark-review" onclick="markForReview()">🔖 Mark for Review &amp; Next</button>
+        <button class="qf-btn save-next" onclick="saveAndNext()">Save &amp; Next →</button>
+        <button class="qf-btn submit-exam" onclick="openSubmitModal()">Submit Test</button>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sb-candidate" id="sbCandidateLabel">
+        <strong id="sbName">Student</strong>
+        <span>CUET Mock 2026</span>
+      </div>
+
+      <div class="sb-legend">
+        <div class="sb-legend-title">Status Legend</div>
+        <div class="sb-leg-row"><div class="sb-dot answered"></div> Answered</div>
+        <div class="sb-leg-row"><div class="sb-dot not-visited"></div> Not Visited</div>
+        <div class="sb-leg-row"><div class="sb-dot not-answered"></div> Not Answered</div>
+        <div class="sb-leg-row"><div class="sb-dot marked"></div> Marked Review</div>
+      </div>
+
+      <div class="sb-section-tabs">
+        <div class="sb-stab active" id="sbtab0" onclick="sbSwitchSection(0)">PSY</div>
+        <div class="sb-stab" id="sbtab1" onclick="sbSwitchSection(1)">SOC</div>
+        <div class="sb-stab" id="sbtab2" onclick="sbSwitchSection(2)">GAT</div>
+      </div>
+
+      <div class="sb-palette-wrap" id="sbPaletteWrap">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="sb-stats">
+        <div class="sb-stat ac"><span class="sv" id="sbAns">0</span><span class="sl">Answered</span></div>
+        <div class="sb-stat wr"><span class="sv" id="sbNAns">0</span><span class="sl">Not Ans.</span></div>
+        <div class="sb-stat sk"><span class="sv" id="sbSkip">50</span><span class="sl">Pending</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     RESULT SCREEN
+     ============================================================ -->
+<div id="resultScreen" class="screen">
+  <div class="result-topbar">
+    <h1>Test Submitted Successfully</h1>
+    <p>CUET UG 2026 · Psychology · Sociology · General Aptitude Test</p>
+  </div>
+  <div class="result-body" id="resultBody"></div>
+</div>
+
+<!-- Submit Modal -->
+<div class="modal-overlay" id="submitModal">
+  <div class="modal-box">
+    <div class="modal-title">⚠️ Submit Examination?</div>
+    <p class="modal-subtitle">Once submitted, you cannot modify your answers. Please review your attempt summary below.</p>
+    <div class="modal-summary-grid" id="modalSummary"></div>
+    <div class="modal-btns">
+      <button class="modal-btn cancel" onclick="closeModal('submitModal')">Go Back</button>
+      <button class="modal-btn confirm" onclick="finalSubmit()">Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA — QUESTIONS
+   ============================================================ */
+
+/* Sections: 0=Psychology(17), 1=Sociology(16), 2=GAT(17) */
+const SECTIONS = [
+  { name: 'Psychology', key: 'psych', color: '#6a1b9a', total: 17 },
+  { name: 'Sociology',  key: 'soc',   color: '#1a7a3c', total: 16 },
+  { name: 'GAT',        key: 'gat',   color: '#e65100', total: 17 }
+];
+
+const RAW_QUESTIONS = [
+
+// ─────────────────────────── PSYCHOLOGY (Q 1–17) ────────────────────────────
+{sec:0, text:"Which of the following is the CORRECT meaning of the term 'psychological assessment'?",
+ opts:["The process of measuring electrical activity of the brain using EEG","A systematic process of collecting information about a person to make psychological judgements and decisions","Administering drug-based treatment to assess neurological function","A diagnostic technique exclusive to clinical psychologists"],
+ ans:1, exp:"Psychological assessment is a systematic process of collecting information about an individual using multiple methods (tests, interviews, observations) to make informed decisions. It is broader than just testing."},
+
+{sec:0, text:"Which theorist proposed that intelligence is NOT a single unitary ability but rather a cluster of specific abilities (S-factors) along with a general factor (G-factor)?",
+ opts:["Howard Gardner","L.L. Thurstone","Charles Spearman","Robert Sternberg"],
+ ans:2, exp:"Charles Spearman proposed the Two-Factor Theory of Intelligence: a general factor (G) underlying all cognitive tasks, and specific factors (S-factors) for particular abilities. Thurstone proposed Primary Mental Abilities without a G-factor."},
+
+{sec:0, text:"According to Howard Gardner's Theory of Multiple Intelligences, which of the following is NOT one of the intelligences he identified?",
+ opts:["Naturalistic Intelligence","Emotional Intelligence","Bodily-Kinaesthetic Intelligence","Musical Intelligence"],
+ ans:1, exp:"Howard Gardner proposed 8 intelligences: Linguistic, Logical-Mathematical, Spatial, Musical, Bodily-Kinaesthetic, Interpersonal, Intrapersonal, and Naturalistic. 'Emotional Intelligence' is a concept by Salovey & Mayer / Daniel Goleman — not part of Gardner's framework."},
+
+{sec:0, text:"A child who was deprived of linguistic input in early childhood shows permanent difficulty acquiring language later. This BEST supports:",
+ opts:["The concept of zone of proximal development (ZPD)","The existence of a critical period for language acquisition","Noam Chomsky's theory of transformational grammar","The behaviourist view that language is purely learned through reinforcement"],
+ ans:1, exp:"The critical period hypothesis (Lenneberg) suggests language is most effectively acquired during a sensitive developmental window (roughly before puberty). Evidence from 'wild children' like Genie strongly supports this. The ZPD is Vygotsky's concept."},
+
+{sec:0, text:"The WAIS (Wechsler Adult Intelligence Scale) primarily measures intelligence through:",
+ opts:["A single timed test of pattern recognition","A battery of subtests measuring Verbal Comprehension, Perceptual Reasoning, Working Memory, and Processing Speed","Self-report questionnaires measuring emotional and social intelligence","Brain imaging combined with cognitive tasks"],
+ ans:1, exp:"WAIS is a comprehensive battery that assesses multiple facets of intelligence: Verbal Comprehension, Perceptual Reasoning, Working Memory, and Processing Speed. It yields a Full Scale IQ plus index scores for each domain."},
+
+{sec:0, text:"In the context of personality, the 'Big Five' personality traits (OCEAN) include all of the following EXCEPT:",
+ opts:["Openness to Experience","Conscientiousness","Extraversion","Authoritarianism"],
+ ans:3, exp:"The Big Five (OCEAN): Openness to Experience, Conscientiousness, Extraversion, Agreeableness, and Neuroticism. 'Authoritarianism' is NOT part of the Big Five — it is a personality dimension studied by Adorno et al. related to prejudice."},
+
+{sec:0, text:"Erik Erikson's psychosocial stage occurring in adolescence is characterised by the conflict of:",
+ opts:["Autonomy vs. Shame and Doubt","Identity vs. Role Confusion","Initiative vs. Guilt","Intimacy vs. Isolation"],
+ ans:1, exp:"Erikson's Stage 5 (Adolescence, 12–18 years): Identity vs. Role Confusion. The central task is developing a coherent sense of self and identity. Failure leads to role confusion about one's place in society."},
+
+{sec:0, text:"Which of the following is a POSITIVE symptom of Schizophrenia?",
+ opts:["Flat affect","Alogia (poverty of speech)","Hallucinations","Social withdrawal"],
+ ans:2, exp:"Positive symptoms of schizophrenia are those ADDED to normal experience: hallucinations (perceiving without stimulus), delusions, disorganised thinking/speech, and bizarre behaviour. Negative symptoms (flat affect, alogia, avolition, social withdrawal) represent reductions in normal functioning."},
+
+{sec:0, text:"According to Aaron Beck's Cognitive Theory, depression is maintained by the 'Cognitive Triad', which refers to negative views about:",
+ opts:["Past, present, and future behaviour patterns","Oneself, the world/ongoing experiences, and the future","Family, peers, and society","Biological, psychological, and social factors"],
+ ans:1, exp:"Beck's Cognitive Triad in depression: negative automatic thoughts about (1) oneself (worthless/helpless), (2) the world/ongoing experience (everything is difficult), and (3) the future (hopeless). These three form the core cognitive distortions in depression."},
+
+{sec:0, text:"The term 'resilience' in positive psychology BEST refers to:",
+ opts:["The ability to completely avoid stress and adversity throughout life","The capacity to successfully adapt to stress, adversity, trauma, or significant threats","A personality disorder characterised by emotional detachment","The neurobiological process of recovering from brain injury"],
+ ans:1, exp:"Resilience in positive psychology refers to the dynamic process of positive adaptation within the context of significant adversity or trauma. It is NOT the absence of stress, but the capacity to bounce back and grow through challenging experiences."},
+
+{sec:0, text:"According to Selye's General Adaptation Syndrome (GAS), the CORRECT sequence of stress response stages is:",
+ opts:["Alarm → Exhaustion → Resistance","Resistance → Alarm → Exhaustion","Alarm → Resistance → Exhaustion","Exhaustion → Alarm → Resistance"],
+ ans:2, exp:"Hans Selye's GAS has three stages: (1) Alarm Reaction (initial shock/counter-shock as body mobilises resources), (2) Resistance (body adapts and maintains coping), (3) Exhaustion (resources depleted if stressor continues, leading to breakdown)."},
+
+{sec:0, text:"In attribution theory, when we explain our own failures by situational factors but others' failures by dispositional factors, we are demonstrating:",
+ opts:["Self-serving bias","Actor-observer effect","Fundamental attribution error","Stereotyping"],
+ ans:1, exp:"The Actor-Observer Effect: as actors in our own behaviour we attribute our failures to situations (external); as observers of others we attribute their failures to their dispositions (internal). Self-serving bias specifically relates to protecting self-esteem (successes to self, failures to situations)."},
+
+{sec:0, text:"Which therapeutic approach involves systematic desensitisation to treat phobias?",
+ opts:["Psychoanalytic therapy","Cognitive Behaviour Therapy (CBT)","Behaviour therapy based on classical conditioning","Rational Emotive Behaviour Therapy (REBT)"],
+ ans:2, exp:"Systematic desensitisation (Wolpe) is a behaviour therapy technique based on classical conditioning principles. It involves: (1) relaxation training, (2) construction of an anxiety hierarchy, and (3) gradual pairing of relaxation with anxiety-provoking stimuli from least to most feared."},
+
+{sec:0, text:"The concept of 'Social Loafing' refers to:",
+ opts:["The tendency for individuals to conform to group norms in public","The phenomenon whereby people exert less effort when working in a group than alone","The diffusion of responsibility in emergency situations","The influence of a minority on a majority in group decision-making"],
+ ans:1, exp:"Social Loafing (Latané et al.) is the tendency for individuals to put in less effort on a task when working in a group compared to when working alone. It occurs because individual contributions are less identifiable in groups. Diffusion of responsibility relates to the bystander effect."},
+
+{sec:0, text:"'Unconditional Positive Regard' is a central concept in which therapeutic approach?",
+ opts:["Psychoanalysis by Sigmund Freud","Cognitive Behaviour Therapy by Aaron Beck","Person-Centred Therapy by Carl Rogers","Rational Emotive Behaviour Therapy by Albert Ellis"],
+ ans:2, exp:"Carl Rogers' Person-Centred (Humanistic) Therapy emphasises three core conditions: Unconditional Positive Regard (accepting the client without judgment), Empathy (accurate empathic understanding), and Congruence (therapist genuineness). These conditions are considered sufficient for therapeutic change."},
+
+{sec:0, text:"Which of the following is the CORRECT definition of 'intelligence quotient (IQ)' as originally formulated?",
+ opts:["The ratio of chronological age to mental age × 100","The ratio of mental age to chronological age × 100","The difference between verbal and non-verbal intelligence scores","A standardised score with a mean of 100 and SD of 15"],
+ ans:1, exp:"The original IQ formula (Binet/Terman): IQ = (Mental Age ÷ Chronological Age) × 100. Modern IQ tests use deviation IQ (mean 100, SD 15 by David Wechsler), but the original ratio formula is still tested in CUET Psychology."},
+
+{sec:0, text:"Which of the following approaches treats mental illness as a medical condition with biological causes and uses pharmacotherapy as a primary treatment?",
+ opts:["Humanistic approach","Behavioural approach","Biomedical approach","Psychodynamic approach"],
+ ans:2, exp:"The Biomedical Model (medical/biological approach) treats psychological disorders as diseases with biological causes (genetic, neurochemical, neurological). Primary treatment is pharmacotherapy (drugs), and sometimes physical interventions like ECT. It is the basis of psychiatry."},
+
+// ─────────────────────────── SOCIOLOGY (Q 18–33) ────────────────────────────
+{sec:1, text:"The concept of 'Social Stratification' refers to:",
+ opts:["The random distribution of wealth among members of society","A system by which a society ranks categories of people in a hierarchy of unequal access to resources, power, and prestige","The process by which individuals move from one social class to another","The study of social relationships within small groups"],
+ ans:1, exp:"Social Stratification is a system of structured inequality in which society is divided into layers/strata with differential access to resources (wealth, power, prestige). It is universal, persists over generations, and is socially defined."},
+
+{sec:1, text:"Which sociologist introduced the concept of 'Social Facts' and argued that they are external to and coercive over individuals?",
+ opts:["Max Weber","Karl Marx","Émile Durkheim","Auguste Comte"],
+ ans:2, exp:"Émile Durkheim introduced 'Social Facts' in 'Rules of Sociological Method' (1895). Social facts are external to individuals, constrain behaviour, and have a coercive power. They include values, norms, laws, and social institutions. This formed the basis of sociological positivism."},
+
+{sec:1, text:"The concept of 'Untouchability' in India was constitutionally abolished by which Article of the Constitution?",
+ opts:["Article 14","Article 15","Article 17","Article 21"],
+ ans:2, exp:"Article 17 of the Indian Constitution abolishes 'Untouchability' and forbids its practice in any form. The enforcement of any disability arising out of untouchability is declared an offence punishable in accordance with law."},
+
+{sec:1, text:"According to the NCERT Class 12 Sociology syllabus, 'Globalisation' in the Indian context primarily refers to:",
+ opts:["The process of integrating India's economy with the global economy through liberalisation, privatisation, and foreign investment","The spread of Indian culture worldwide through Bollywood and yoga","India's participation in international peacekeeping missions","The migration of Indian professionals to Western countries"],
+ ans:0, exp:"In the NCERT Sociology context, globalisation refers to the economic integration of India into the global economy, especially post-1991 economic reforms (LPG — Liberalisation, Privatisation, Globalisation). It has social consequences including changes in work, family, culture, and inequality."},
+
+{sec:1, text:"The 'Joint Family System' in India is BEST characterised by:",
+ opts:["A system where only nuclear families live together in urban apartments","A household where multiple generations and related families live together, sharing resources and obligations under a common authority","An arrangement of temporary marriages common in some tribal communities","A family structure exclusive to upper-caste Hindu communities"],
+ ans:1, exp:"The Joint/Extended family is a household where two or more generations of kin (often including brothers and their wives/children) live together, share a common hearth, property, and worship. It has been declining in urban India due to industrialisation and migration."},
+
+{sec:1, text:"Who among the following is associated with the concept of 'Democratic Theory of Nationalism' in the Indian context?",
+ opts:["B.R. Ambedkar","M.K. Gandhi","Bal Gangadhar Tilak","Jawaharlal Nehru"],
+ ans:3, exp:"Nehru championed a civic/democratic nationalism based on constitutional democracy, secularism, and inclusive citizenship rather than religion or ethnicity. He envisioned India as a multi-religious, multi-lingual democracy. This is contrasted with Hindu nationalism or communitarian concepts."},
+
+{sec:1, text:"The 'Caste System' in India is PRIMARILY based on:",
+ opts:["Economic wealth and occupational prestige","Birth and hereditary social ranking with associated ritual purity hierarchies","Political power and administrative position","Educational qualifications and professional achievements"],
+ ans:1, exp:"The traditional caste system (varna/jati) is ascriptive — determined at birth based on hereditary group membership. It is associated with ritual pollution and purity hierarchies, hereditary occupation, endogamy (marrying within caste), and restrictions on commensality."},
+
+{sec:1, text:"According to Durkheim, 'Anomie' refers to:",
+ opts:["The state of extreme poverty in industrial societies","A condition of normlessness in which social norms are unclear, absent, or no longer effective in guiding behaviour","The conflict between bourgeoisie and proletariat in capitalist society","The collective consciousness that binds members of a society together"],
+ ans:1, exp:"Durkheim's 'Anomie' (from Greek: 'without law') describes a condition where social norms are absent, unclear, or conflicting, leaving individuals without moral guidance. He used it to explain why industrial societies experience higher rates of suicide ('Suicide,' 1897). Different from Marx's alienation."},
+
+{sec:1, text:"The 'Green Revolution' in India was associated with which of the following SOCIOLOGICAL consequences?",
+ opts:["Complete elimination of caste discrimination in rural areas","Increase in regional and class disparities, with prosperous farmers in Punjab and Haryana benefiting disproportionately","Equal distribution of agricultural benefits across all castes and regions","Rapid decline of feudal land-ownership patterns throughout India"],
+ ans:1, exp:"The Green Revolution (1960s-70s) increased wheat and rice productivity but had uneven social effects: it disproportionately benefited large landowners with irrigation access in Punjab/Haryana, increased class disparities, and marginalised small/poor farmers. It also mechanised agriculture, displacing labour."},
+
+{sec:1, text:"Which of the following pairs is CORRECTLY matched regarding Indian sociological thinkers and their contributions?",
+ opts:["Irawati Karve — Study of kinship organisations in India","M.N. Srinivas — Study of tribal communities in Northeast India","Louis Dumont — Village studies of Rampura in Karnataka","Andre Beteille — Concept of Sanskritisation and Westernisation"],
+ ans:0, exp:"Irawati Karve wrote 'Kinship Organisation in India' — a foundational work. M.N. Srinivas studied village India (Rampura) and coined Sanskritisation/Westernisation. Louis Dumont wrote 'Homo Hierarchicus' (caste). Andre Beteille studied social inequality (Tanjore). Only option A is correctly matched."},
+
+{sec:1, text:"'Communalism' in the Indian sociological context refers to:",
+ opts:["A political system in which property is collectively owned by the state","The belief that religious communities are the fundamental units of society and their interests are mutually exclusive and opposed","Cooperative living arrangements in rural communes","The peaceful coexistence of multiple religious communities in India"],
+ ans:1, exp:"Communalism in India refers to the ideology that members of religious communities have common secular (political, economic) interests that are fundamentally opposed to those of other religious communities. It constructs religious identity as the primary political identity and has fuelled riots and partition."},
+
+{sec:1, text:"The concept of 'Westernisation' as used by sociologist M.N. Srinivas refers to:",
+ opts:["The complete replacement of Indian culture by Western culture","Changes in Indian institutions and values brought about by Western contact through British rule, including technology, values, institutions, and practices","The adoption of Western clothing and food habits by Indian youth","The economic dependence of India on Western multinational corporations"],
+ ans:1, exp:"M.N. Srinivas defined Westernisation as the changes brought about in Indian society and culture during 150 years of British rule. It encompasses adoption of Western values (rationalism, humanitarianism), institutions (legal, educational), technology, and practices. It is value-neutral in his analysis."},
+
+{sec:1, text:"Which of the following is the MOST accurate description of 'Civil Society'?",
+ opts:["The military and bureaucratic apparatus of the government","The arena of voluntary associations, NGOs, social movements, media, and institutions that exist between the state and the family","The judicial system that protects citizens' rights","The informal economy of unorganised workers"],
+ ans:1, exp:"Civil Society refers to the sphere of voluntary associations, NGOs, media, trade unions, social movements, and community organisations that are autonomous from the state and market. It is a space where citizens organise to advance common interests and hold the state accountable."},
+
+{sec:1, text:"The 73rd Constitutional Amendment (1992) is MOST significant for which of the following reasons?",
+ opts:["It established the Right to Education as a fundamental right","It gave constitutional status to Panchayati Raj Institutions and mandated reservations for women (1/3) and SC/STs","It provided for reservation of jobs in private sector for OBCs","It established the National Human Rights Commission"],
+ ans:1, exp:"The 73rd Amendment (1992) gave constitutional status to Panchayati Raj Institutions (PRIs), mandated regular elections, established State Election Commissions, and required at least 1/3 reservation of seats for women and SC/ST representation in PRIs. It operationalised grassroots democracy."},
+
+{sec:1, text:"The 'Demographic Transition Theory' suggests that as societies modernise, they move from a state of:",
+ opts:["Low birth rates and low death rates to high birth rates and high death rates","High birth rates and high death rates to low birth rates and low death rates","Equal birth and death rates throughout the development process","High birth rates and low death rates to low birth rates and high death rates"],
+ ans:1, exp:"The Demographic Transition Theory describes how development transforms population dynamics: Phase 1 = High BR, High DR (pre-industrial). Phase 2 = High BR, falling DR (early industrialisation). Phase 3 = Falling BR, Low DR. Phase 4 = Low BR, Low DR (developed). Net result: population growth peaks in Phase 2-3."},
+
+{sec:1, text:"Which of the following BEST explains the sociological concept of 'Social Mobility'?",
+ opts:["The physical migration of people from rural to urban areas","The movement of individuals or groups from one social position or status to another within the social stratification system","The ability of a society to resist change and maintain its traditions","The process by which immigrants assimilate into the dominant culture"],
+ ans:1, exp:"Social Mobility refers to the movement of individuals or groups between different positions/strata within the social hierarchy. Vertical mobility = upward or downward movement. Horizontal mobility = movement at the same level. Open systems (class) allow more mobility than closed systems (caste)."},
+
+// ─────────────────────────── GAT (Q 34–50) ────────────────────────────────
+{sec:2, text:"India hosted the 18th G20 Summit in 2023. Which Indian city served as the summit venue?",
+ opts:["Mumbai","Bengaluru","New Delhi","Hyderabad"],
+ ans:2, exp:"The 18th G20 Leaders' Summit was held on September 9–10, 2023 in New Delhi (Bharat Mandapam, Pragati Maidan). India's G20 presidency theme was 'Vasudhaiva Kutumbakam' — One Earth, One Family, One Future. The African Union was admitted as a permanent member during this summit."},
+
+{sec:2, text:"The Nobel Peace Prize 2023 was awarded to:",
+ opts:["Malala Yousafzai","Narges Mohammadi","Olena Zelenskyy","Greta Thunberg"],
+ ans:1, exp:"The Nobel Peace Prize 2023 was awarded to Narges Mohammadi, an Iranian human rights activist and journalist, for her fight against the oppression of women in Iran and her efforts to promote human rights and freedom for all. She was in prison at the time of the announcement."},
+
+{sec:2, text:"Which space mission successfully landed near the Lunar South Pole in August 2023, making India the first country to do so?",
+ opts:["Chandrayaan-2","Mangalyaan-2","Chandrayaan-3","Aditya-L1"],
+ ans:2, exp:"Chandrayaan-3's Vikram lander successfully touched down near the Lunar South Pole on August 23, 2023, making India the first country to land near the Moon's south pole and the fourth country overall to achieve a soft lunar landing. The rover Pragyan was deployed from the lander."},
+
+{sec:2, text:"The Unified Payments Interface (UPI) is governed and operated by which body in India?",
+ opts:["Reserve Bank of India (RBI)","State Bank of India (SBI)","National Payments Corporation of India (NPCI)","Securities and Exchange Board of India (SEBI)"],
+ ans:2, exp:"UPI is developed and operated by the National Payments Corporation of India (NPCI), which works under the aegis of the RBI and IBA (Indian Banks' Association). NPCI also manages IMPS, RuPay, FASTag, and NACH systems."},
+
+{sec:2, text:"A shopkeeper marks his goods 40% above cost price and gives a discount of 25%. What is his profit or loss percentage?",
+ opts:["5% profit","5% loss","No profit no loss","10% profit"],
+ ans:0, exp:"Let CP = 100. Marked Price = 140. Discount = 25% of 140 = 35. SP = 140 − 35 = 105. Profit = SP − CP = 105 − 100 = 5. Profit % = (5/100) × 100 = 5%. Hence the shopkeeper earns a 5% profit."},
+
+{sec:2, text:"A train travels 360 km in 4 hours. How long will it take to travel 540 km at the same speed?",
+ opts:["5 hours","6 hours","7 hours","8 hours"],
+ ans:1, exp:"Speed = Distance/Time = 360/4 = 90 km/h. Time for 540 km = 540/90 = 6 hours."},
+
+{sec:2, text:"If the simple interest on ₹5,000 for 2 years at a certain rate is ₹600, what is the rate of interest per annum?",
+ opts:["5%","6%","7%","8%"],
+ ans:1, exp:"SI = (P × R × T)/100. 600 = (5000 × R × 2)/100. 600 = 100R. R = 6% per annum."},
+
+{sec:2, text:"Study the following number series and identify the missing number:\n4, 9, 25, 49, 121, ___",
+ opts:["144","169","196","225"],
+ ans:1, exp:"The series consists of squares of prime numbers: 2²=4, 3²=9, 5²=25, 7²=49, 11²=121, 13²=169. The next prime after 11 is 13, so the answer is 13² = 169."},
+
+{sec:2, text:"If FLOWER is coded as GMPXFS in a certain code language, how will GARDEN be coded?",
+ opts:["HBSEFM","HBSEFO","IBSEFN","HCTEGN"],
+ ans:1, exp:"Each letter is shifted by +1 in the alphabet: F→G, L→M, O→P, W→X, E→F, R→S (FLOWER→GMPXFS). Applying same rule to GARDEN: G→H, A→B, R→S, D→E, E→F, N→O → HBSEFO."},
+
+{sec:2, text:"Pointing to a photograph, Meena says, 'He is the only son of my father's father.' How is the person in the photograph related to Meena?",
+ opts:["Uncle","Father","Brother","Grandfather"],
+ ans:1, exp:"Meena's father's father = Meena's grandfather. The 'only son' of Meena's grandfather = Meena's father (if the grandfather had only one son). Therefore, the person in the photograph is Meena's father."},
+
+{sec:2, text:"In a row of students, Ankit is 12th from the left and 14th from the right. How many students are there in the row?",
+ opts:["24","25","26","27"],
+ ans:1, exp:"Total students = Position from left + Position from right − 1 = 12 + 14 − 1 = 25."},
+
+{sec:2, text:"The Pradhan Mantri Jan Dhan Yojana (PMJDY), launched in 2014, primarily aims at:",
+ opts:["Providing free healthcare to BPL families","Financial inclusion by ensuring access to banking services for every household","Providing subsidised housing to urban slum dwellers","Establishing skill development centres in rural areas"],
+ ans:1, exp:"PMJDY (launched August 28, 2014) is India's National Mission on Financial Inclusion, aiming to provide universal access to banking facilities — zero-balance savings accounts, RuPay debit cards, accident insurance, and life insurance — to every unbanked household."},
+
+{sec:2, text:"Who among the following authored 'The Discovery of India'?",
+ opts:["Mahatma Gandhi","Rabindranath Tagore","Jawaharlal Nehru","B.R. Ambedkar"],
+ ans:2, exp:"'The Discovery of India' was written by Jawaharlal Nehru while he was imprisoned in Ahmednagar Fort (April–September 1944). It traces India's history and cultural heritage from ancient times to the independence movement."},
+
+{sec:2, text:"The 2024 Paris Olympics was notable for including which sport that made its first-ever Olympic appearance?",
+ opts:["Skateboarding","Breaking (Breakdancing)","Sport Climbing","Surfing"],
+ ans:1, exp:"Breaking (breakdancing) made its Olympic debut at the 2024 Paris Olympics, where it was included as a new sport. It subsequently became a memorable event with athletes from multiple countries competing. Skateboarding, climbing, and surfing had debuted at Tokyo 2020."},
+
+{sec:2, text:"What is 15% of 420 added to 25% of 360?",
+ opts:["141","153","149","163"],
+ ans:1, exp:"15% of 420 = 0.15 × 420 = 63. 25% of 360 = 0.25 × 360 = 90. Total = 63 + 90 = 153."},
+
+{sec:2, text:"Which of the following correctly describes the 'Article 370' development of August 2019?",
+ opts:["Article 370 was strengthened to grant greater autonomy to Jammu & Kashmir","The special status under Article 370 was abrogated and Jammu & Kashmir was bifurcated into two Union Territories: J&K and Ladakh","Article 370 was extended to cover Ladakh separately","Article 370 was replaced with Article 371 to provide similar provisions"],
+ ans:1, exp:"On August 5, 2019, the Government of India revoked the special status granted to Jammu & Kashmir under Article 370. J&K was reorganised into two Union Territories: Jammu & Kashmir (with a legislature) and Ladakh (without a legislature). This took effect on October 31, 2019."},
+
+{sec:2, text:"In a certain code: RED = 27, BLUE = 40. Using the same code, what is the value of GREEN?",
+ opts:["49","52","57","63"],
+ ans:2, exp:"The code assigns sum of alphabetical positions: R(18)+E(5)+D(4)=27 ✓. B(2)+L(12)+U(21)+E(5)=40 ✓. GREEN: G(7)+R(18)+E(5)+E(5)+N(14)=49. Wait, 7+18+5+5+14=49. So answer is 49 (option A). But let me recheck: G=7, R=18, E=5, E=5, N=14 → 7+18=25, +5=30, +5=35, +14=49. Answer = 49."},
+
+];
+
+/* Fix Q50 (GREEN code): G(7)+R(18)+E(5)+E(5)+N(14) = 49 → index 0 */
+RAW_QUESTIONS[49].ans = 0;
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const TOTAL_Q = RAW_QUESTIONS.length;
+const TOTAL_TIME = 60 * 60; // seconds
+
+let state = {
+  candidateName: 'Student',
+  timeLeft: TOTAL_TIME,
+  timerInterval: null,
+  startTime: null,
+  currentSection: 0,
+  currentQ: 0, // global index
+  // per-question state: 'not-visited' | 'not-answered' | 'answered' | 'marked' | 'marked-answered'
+  qStatus: Array(TOTAL_Q).fill('not-visited'),
+  answers: Array(TOTAL_Q).fill(null),
+  submitted: false,
+  paletteSection: 0
+};
+
+/* Map global index to section + local index */
+function getSectionBounds(secIdx) {
+  let start = 0;
+  for (let i = 0; i < secIdx; i++) start += SECTIONS[i].total;
+  return { start, end: start + SECTIONS[secIdx].total - 1 };
+}
+
+function getSection(globalIdx) {
+  let acc = 0;
+  for (let s = 0; s < SECTIONS.length; s++) {
+    acc += SECTIONS[s].total;
+    if (globalIdx < acc) return s;
+  }
+  return SECTIONS.length - 1;
+}
+
+function localIndex(globalIdx) {
+  const s = getSection(globalIdx);
+  return globalIdx - getSectionBounds(s).start;
+}
+
+/* ============================================================
+   LOCAL STORAGE
+   ============================================================ */
+function saveProgress() {
+  try {
+    localStorage.setItem('cuet_mock_state', JSON.stringify({
+      answers: state.answers,
+      qStatus: state.qStatus,
+      timeLeft: state.timeLeft,
+      currentQ: state.currentQ,
+      candidateName: state.candidateName
+    }));
+  } catch(e) {}
+}
+
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem('cuet_mock_state');
+    if (!saved) return false;
+    const d = JSON.parse(saved);
+    state.answers = d.answers;
+    state.qStatus = d.qStatus;
+    state.timeLeft = d.timeLeft;
+    state.currentQ = d.currentQ;
+    state.candidateName = d.candidateName || 'Student';
+    return true;
+  } catch(e) { return false; }
+}
+
+function clearProgress() {
+  try { localStorage.removeItem('cuet_mock_state'); } catch(e) {}
+}
+
+/* ============================================================
+   INSTRUCTIONS
+   ============================================================ */
+function toggleStartBtn() {
+  document.getElementById('startBtn').disabled = !document.getElementById('agreeCheck').checked;
+}
+
+function startExam() {
+  const name = document.getElementById('candidateName').value.trim();
+  state.candidateName = name || 'Student';
+  document.getElementById('candidateLabel').textContent = state.candidateName + ' | CUET Mock 2026';
+  document.getElementById('sbName').textContent = state.candidateName;
+  document.getElementById('instrScreen').classList.remove('active');
+  document.getElementById('examScreen').classList.add('active');
+  initExam();
+}
+
+/* ============================================================
+   EXAM INIT
+   ============================================================ */
+function initExam() {
+  state.startTime = Date.now();
+  state.currentSection = 0;
+  state.currentQ = 0;
+  state.qStatus[0] = 'not-answered';
+  renderSectionTabs();
+  buildAllPalettes();
+  renderQ(0);
+  startTimer();
+  window.addEventListener('beforeunload', saveProgress);
+  saveProgress();
+}
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+function startTimer() {
+  updateTimerDisplay();
+  state.timerInterval = setInterval(() => {
+    state.timeLeft--;
+    updateTimerDisplay();
+    if (state.timeLeft % 30 === 0) saveProgress();
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerInterval);
+      finalSubmit();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(state.timeLeft / 60);
+  const s = state.timeLeft % 60;
+  const str = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  const el = document.getElementById('timerDisplay');
+  el.textContent = str;
+  el.className = 'timer-value';
+  if (state.timeLeft <= 300) el.classList.add('danger');
+  else if (state.timeLeft <= 600) el.classList.add('warn');
+}
+
+/* ============================================================
+   RENDER QUESTION
+   ============================================================ */
+function renderQ(globalIdx) {
+  state.currentQ = globalIdx;
+  const q = RAW_QUESTIONS[globalIdx];
+  const sec = getSection(globalIdx);
+  const li = localIndex(globalIdx);
+  const section = SECTIONS[sec];
+
+  // Update section tab highlight
+  for (let i = 0; i < 3; i++) {
+    document.getElementById('stab' + i).classList.toggle('active', i === sec);
+  }
+  state.currentSection = sec;
+  sbSwitchSection(sec);
+
+  // Badge
+  const badge = document.getElementById('qSectionBadge');
+  badge.textContent = section.name;
+  badge.className = 'q-section-badge ' + section.key;
+
+  // Counter
+  document.getElementById('qCounter').textContent = `Question ${li + 1} of ${section.total}  (Overall ${globalIdx + 1}/${TOTAL_Q})`;
+
+  // Body
+  const letters = ['A', 'B', 'C', 'D'];
+  let optsHtml = q.opts.map((o, i) => `
+    <button class="opt-btn ${state.answers[globalIdx] === i ? 'selected' : ''}" onclick="selectOpt(${i})">
+      <span class="opt-circle">${letters[i]}</span>
+      <span>${o}</span>
+    </button>`).join('');
+
+  document.getElementById('qBody').innerHTML = `
+    <div class="q-text">${q.text.replace(/\n/g, '<br/>')}</div>
+    <div class="options-wrap">${optsHtml}</div>`;
+
+  updatePalette();
+  updateSidebarStats();
+  saveProgress();
+}
+
+/* ============================================================
+   ANSWER SELECTION
+   ============================================================ */
+function selectOpt(idx) {
+  state.answers[state.currentQ] = idx;
+  // Update UI
+  document.querySelectorAll('.opt-btn').forEach((btn, i) => {
+    btn.classList.toggle('selected', i === idx);
+  });
+}
+
+/* ============================================================
+   NAVIGATION BUTTONS
+   ============================================================ */
+function saveAndNext() {
+  const q = state.currentQ;
+  if (state.answers[q] !== null) {
+    state.qStatus[q] = 'answered';
+  } else {
+    state.qStatus[q] = 'not-answered';
+  }
+  goNext();
+}
+
+function markForReview() {
+  const q = state.currentQ;
+  state.qStatus[q] = state.answers[q] !== null ? 'marked-answered' : 'marked';
+  goNext();
+}
+
+function clearResponse() {
+  state.answers[state.currentQ] = null;
+  const q = state.currentQ;
+  if (state.qStatus[q] === 'answered' || state.qStatus[q] === 'marked-answered') {
+    state.qStatus[q] = state.qStatus[q] === 'marked-answered' ? 'marked' : 'not-answered';
+  }
+  renderQ(q);
+}
+
+function prevQ() {
+  if (state.currentQ > 0) {
+    const prev = state.currentQ - 1;
+    if (state.qStatus[prev] === 'not-visited') state.qStatus[prev] = 'not-answered';
+    renderQ(prev);
+  }
+}
+
+function goNext() {
+  if (state.currentQ < TOTAL_Q - 1) {
+    const next = state.currentQ + 1;
+    if (state.qStatus[next] === 'not-visited') state.qStatus[next] = 'not-answered';
+    renderQ(next);
+  }
+  updatePalette();
+}
+
+/* ============================================================
+   SECTION SWITCH
+   ============================================================ */
+function switchSection(secIdx) {
+  const { start } = getSectionBounds(secIdx);
+  if (state.qStatus[start] === 'not-visited') state.qStatus[start] = 'not-answered';
+  renderQ(start);
+  for (let i = 0; i < 3; i++) {
+    document.getElementById('stab'+i).classList.toggle('active', i === secIdx);
+  }
+}
+
+/* ============================================================
+   PALETTE
+   ============================================================ */
+function buildAllPalettes() {
+  // Build palette for all 3 sections internally
+}
+
+function sbSwitchSection(secIdx) {
+  state.paletteSection = secIdx;
+  for (let i = 0; i < 3; i++) {
+    document.getElementById('sbtab'+i).classList.toggle('active', i === secIdx);
+  }
+  renderPalette(secIdx);
+}
+
+function renderPalette(secIdx) {
+  const { start, end } = getSectionBounds(secIdx);
+  let html = '';
+  for (let i = start; i <= end; i++) {
+    const li = i - start + 1;
+    const st = i === state.currentQ ? state.qStatus[i] + ' current' : state.qStatus[i];
+    html += `<button class="pal-btn ${st}" onclick="goToQ(${i})" title="Q${li}">${li}</button>`;
+  }
+  document.getElementById('sbPaletteWrap').innerHTML =
+    `<div class="sb-palette-title">${SECTIONS[secIdx].name} Questions</div>
+     <div class="palette-grid">${html}</div>`;
+}
+
+function updatePalette() {
+  renderPalette(state.paletteSection);
+}
+
+function goToQ(idx) {
+  if (state.qStatus[idx] === 'not-visited') state.qStatus[idx] = 'not-answered';
+  renderQ(idx);
+}
+
+/* ============================================================
+   SIDEBAR STATS
+   ============================================================ */
+function updateSidebarStats() {
+  const ans = state.qStatus.filter(s => s === 'answered' || s === 'marked-answered').length;
+  const nans = state.qStatus.filter(s => s === 'not-answered' || s === 'marked').length;
+  const vis = state.qStatus.filter(s => s !== 'not-visited').length;
+  const pending = TOTAL_Q - ans;
+  document.getElementById('sbAns').textContent = ans;
+  document.getElementById('sbNAns').textContent = nans;
+  document.getElementById('sbSkip').textContent = pending;
+}
+
+function renderSectionTabs() {
+  for (let i = 0; i < 3; i++) {
+    document.getElementById('stab'+i).classList.toggle('active', i === 0);
+  }
+}
+
+/* ============================================================
+   SUBMIT MODAL
+   ============================================================ */
+function openSubmitModal() {
+  const ans = state.qStatus.filter(s => s === 'answered' || s === 'marked-answered').length;
+  const nans = state.qStatus.filter(s => s === 'not-answered').length;
+  const marked = state.qStatus.filter(s => s === 'marked').length;
+  const notVisited = state.qStatus.filter(s => s === 'not-visited').length;
+
+  document.getElementById('modalSummary').innerHTML = `
+    <div class="ms-item c"><span class="msv">${ans}</span><span class="msl">Answered</span></div>
+    <div class="ms-item w"><span class="msv">${nans}</span><span class="msl">Not Answered</span></div>
+    <div class="ms-item m"><span class="msv">${marked}</span><span class="msl">Marked Review</span></div>
+    <div class="ms-item u"><span class="msv">${notVisited}</span><span class="msl">Not Visited</span></div>`;
+
+  document.getElementById('submitModal').classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+/* ============================================================
+   FINAL SUBMIT
+   ============================================================ */
+function finalSubmit() {
+  if (state.submitted) return;
+  state.submitted = true;
+  clearInterval(state.timerInterval);
+  clearProgress();
+  closeModal('submitModal');
+  buildResult();
+  document.getElementById('examScreen').classList.remove('active');
+  document.getElementById('resultScreen').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+/* ============================================================
+   RESULT GENERATION
+   ============================================================ */
+function buildResult() {
+  const timeTaken = TOTAL_TIME - state.timeLeft;
+  const tm = Math.floor(timeTaken / 60), ts = timeTaken % 60;
+  const timeStr = `${tm}m ${ts}s`;
+
+  let totalCorrect = 0, totalWrong = 0, totalSkipped = 0, totalScore = 0;
+  const sectionStats = SECTIONS.map((s, si) => {
+    const { start, end } = getSectionBounds(si);
+    let c = 0, w = 0, sk = 0, sc = 0;
+    for (let i = start; i <= end; i++) {
+      const ua = state.answers[i];
+      if (ua === null) { sk++; }
+      else if (ua === RAW_QUESTIONS[i].ans) { c++; sc += 5; }
+      else { w++; sc -= 1; }
+    }
+    totalCorrect += c; totalWrong += w; totalSkipped += sk; totalScore += sc;
+    return { ...s, correct: c, wrong: w, skipped: sk, score: sc, total: s.total };
+  });
+
+  const maxScore = TOTAL_Q * 5;
+  const pct = Math.max(0, Math.round((totalScore / maxScore) * 100));
+  const accuracy = (totalCorrect + totalWrong) > 0 ? Math.round((totalCorrect / (totalCorrect + totalWrong)) * 100) : 0;
+
+  const perf = totalScore >= 200 ? { msg: '🏆 Outstanding', cls: 'background:#e8f5e9;color:#1b5e20' } :
+               totalScore >= 150 ? { msg: '⭐ Excellent', cls: 'background:#e3f2fd;color:#0d47a1' } :
+               totalScore >= 100 ? { msg: '👍 Good', cls: 'background:#fff8e1;color:#e65100' } :
+               totalScore >= 50  ? { msg: '📚 Average', cls: 'background:#f3e5f5;color:#4a148c' } :
+                                   { msg: '🔧 Needs Work', cls: 'background:#fce4ec;color:#880e4f' };
+
+  const radius = 74;
+  const circ = 2 * Math.PI * radius;
+  const offset = circ - (pct / 100) * circ;
+  const strokeColor = pct >= 60 ? '#1a7a3c' : pct >= 40 ? '#e6a817' : '#c0392b';
+
+  // Section performance cards
+  const sectionCards = sectionStats.map(s => {
+    const sp = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+    return `<div class="subj-card ${s.key}">
+      <div class="subj-card-name">${s.name} (${s.total} Questions)</div>
+      <div class="subj-bar-row">
+        <div class="subj-bar-wrap"><div class="subj-bar-fill ${s.key}" style="width:0%" data-w="${sp}"></div></div>
+        <div class="subj-bar-pct">${sp}%</div>
+      </div>
+      <div class="subj-score-row">
+        <span>✅ ${s.correct} correct</span>
+        <span>❌ ${s.wrong} wrong</span>
+        <span>⬜ ${s.skipped} skipped</span>
+      </div>
+      <div style="margin-top:8px;font-size:13px;font-weight:700;color:${s.color}">Score: ${s.score} / ${s.total * 5}</div>
+    </div>`;
+  }).join('');
+
+  // Review cards
+  const letters = ['A', 'B', 'C', 'D'];
+  const reviewCards = RAW_QUESTIONS.map((q, i) => {
+    const ua = state.answers[i];
+    const isCorrect = ua === q.ans;
+    const isSkipped = ua === null;
+    const sec = getSection(i);
+    const li = localIndex(i) + 1;
+    const status = isSkipped ? 'skipped' : isCorrect ? 'correct' : 'wrong';
+    const statusLabel = isSkipped ? 'Not Attempted' : isCorrect ? '✓ Correct' : '✗ Wrong';
+    const userAnsHtml = isSkipped
+      ? `<div class="rq-ans user-skipped"><span class="rq-ans-lbl">YOUR:</span> Not attempted</div>`
+      : isCorrect ? ''
+      : `<div class="rq-ans user-wrong"><span class="rq-ans-lbl">YOUR:</span> (${letters[ua]}) ${q.opts[ua]}</div>`;
+    const correctHtml = !isCorrect
+      ? `<div class="rq-ans correct-ans"><span class="rq-ans-lbl">CORRECT:</span> (${letters[q.ans]}) ${q.opts[q.ans]}</div>`
+      : `<div class="rq-ans correct-ans"><span class="rq-ans-lbl">YOUR (✓):</span> (${letters[ua]}) ${q.opts[ua]}</div>`;
+    return `<div class="review-q-card ${status}">
+      <div class="rq-header">
+        <span class="rq-num">${SECTIONS[sec].name} · Q${li} (Overall ${i+1})</span>
+        <span class="rq-status ${status}">${statusLabel}</span>
+      </div>
+      <div class="rq-body">
+        <div class="rq-text">${q.text.replace(/\n/g,'<br/>')}</div>
+        <div class="rq-answers">${userAnsHtml}${correctHtml}</div>
+        <div class="rq-exp"><strong>💡 Explanation:</strong> ${q.exp}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('resultBody').innerHTML = `
+    <div class="result-hero">
+      <div class="score-ring-wrap">
+        <div class="score-ring">
+          <svg viewBox="0 0 180 180">
+            <circle class="sr-bg" cx="90" cy="90" r="${radius}"/>
+            <circle class="sr-fill" id="srFill" cx="90" cy="90" r="${radius}"
+              stroke="${strokeColor}" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"/>
+          </svg>
+          <div class="sr-text">
+            <div class="sr-score" id="srScore">0</div>
+            <div class="sr-max">/ ${maxScore}</div>
+          </div>
+        </div>
+        <div class="perf-badge" style="${perf.cls};padding:6px 20px;border-radius:100px;font-size:14px;font-weight:700">${perf.msg}</div>
+      </div>
+      <div>
+        <div style="margin-bottom:14px">
+          <div style="font-size:13px;color:#6b7280;margin-bottom:2px">Hello, <strong>${state.candidateName}</strong> — here's your performance summary.</div>
+        </div>
+        <div class="result-hero-stats">
+          <div class="rhs-item sc"><span class="rv" id="rScore">0</span><span class="rl">Total Score</span></div>
+          <div class="rhs-item c"><span class="rv">${totalCorrect}</span><span class="rl">Correct</span></div>
+          <div class="rhs-item w"><span class="rv">${totalWrong}</span><span class="rl">Wrong</span></div>
+          <div class="rhs-item u"><span class="rv">${totalSkipped}</span><span class="rl">Skipped</span></div>
+          <div class="rhs-item ac"><span class="rv">${accuracy}%</span><span class="rl">Accuracy</span></div>
+          <div class="rhs-item tm"><span class="rv">${timeStr}</span><span class="rl">Time Taken</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="ra-btn primary" onclick="window.print()">🖨️ Print Report</button>
+      <button class="ra-btn secondary" onclick="restartMock()">🔄 Restart Test</button>
+    </div>
+
+    <div class="r-section-title">Section-wise Performance</div>
+    <div class="subj-perf-grid">${sectionCards}</div>
+
+    <div class="r-section-title">Detailed Answer Review (All 50 Questions)</div>
+    <div class="review-section">${reviewCards}</div>`;
+
+  // Animate
+  setTimeout(() => {
+    document.getElementById('srFill').style.strokeDashoffset = offset;
+    animN('srScore', 0, totalScore, 1400);
+    animN('rScore', 0, totalScore, 1400);
+    document.querySelectorAll('.subj-bar-fill').forEach(el => {
+      el.style.transition = 'width 1.2s ease 0.5s';
+      el.style.width = (el.dataset.w || 0) + '%';
+    });
+  }, 200);
+}
+
+function animN(id, from, to, dur) {
+  const el = document.getElementById(id); if (!el) return;
+  const start = performance.now();
+  (function step(now) {
+    const t = Math.min((now - start) / dur, 1);
+    const e = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+    el.textContent = Math.round(from + (to - from) * e);
+    if (t < 1) requestAnimationFrame(step);
+  })(performance.now());
+}
+
+function restartMock() {
+  clearProgress();
+  location.reload();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  // Screen shown is instructions by default
+});
+</script>
+</body>
+</html>
